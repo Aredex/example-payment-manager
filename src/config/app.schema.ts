@@ -25,4 +25,8 @@ export default Joi.object({
   GCP_PROJECT_ID: Joi.string().required(),
   GCP_BUCKET_NAME: Joi.string().required(),
   GOOGLE_APPLICATION_CREDENTIALS: Joi.string().required(),
+
+  // ENCRYPTION
+  ENCRYPTION_KEY: Joi.string().required(),
+  ENCRYPTION_IV: Joi.string().required(),
 });

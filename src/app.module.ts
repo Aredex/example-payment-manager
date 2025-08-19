@@ -11,12 +11,12 @@ import { AppConfigModule } from './shared/app-config/app-config.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { getConnectionConfig } from './ormconfig';
-import { UploadImagesModule } from './modules/upload-images/upload-images.module';
 import { GcpModule } from './infraestructure/gcp/gcp.module';
-import { PricingDBModule } from './database/pricing/pricing.module';
-import { ChiperDBModule } from './database/chiper/chiper.module';
+import { PaymentGatewayDBModule } from './database/paygate/paygate.db.module';
+import { ChiperDBModule } from './database/chiper/chiper.db.module';
 import { CustomExceptionFilter } from './shared/filters';
 import { APP_FILTER } from '@nestjs/core';
+import { CredentialsEncryptionModule } from './infraestructure/credentials-encryption/credentials-encryption.module';
 
 @Module({
   imports: [
@@ -47,9 +47,9 @@ import { APP_FILTER } from '@nestjs/core';
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      name: 'pricing',
+      name: 'paygate',
       useFactory: (configService: ConfigService) => {
-        const connectionConfig = getConnectionConfig('pricing');
+        const connectionConfig = getConnectionConfig('paygate');
         return {
           ...connectionConfig,
           logging: configService.get<string>('config.database.log') === 'yes',
@@ -58,10 +58,10 @@ import { APP_FILTER } from '@nestjs/core';
       },
     }),
 
-    UploadImagesModule,
     GcpModule,
     ChiperDBModule,
-    PricingDBModule,
+    PaymentGatewayDBModule,
+    CredentialsEncryptionModule,
   ],
   providers: [
     AppService,
